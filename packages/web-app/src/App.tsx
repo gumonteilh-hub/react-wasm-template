@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import viteLogo from "/vite.svg";
-import reactLogo from "./assets/react.svg";
 import "./App.css";
 import init, { hello_world } from "wasm-bindings";
 import wasmUrl from "wasm-bindings/wasm_bindings_bg.wasm?url";
@@ -24,15 +22,6 @@ function App() {
 
 	return (
 		<>
-			<div className="logo-section">
-				<a href="https://vite.dev" target="_blank" rel="noopener">
-					<img src={viteLogo} className="logo" alt="Vite logo" />
-				</a>
-				<a href="https://react.dev" target="_blank" rel="noopener">
-					<img src={reactLogo} className="logo react" alt="React logo" />
-				</a>
-			</div>
-
 			<h1>React + Rust WebAssembly Template</h1>
 			<p className="subtitle">
 				Modern template with Vite, React 19, and Rust WebAssembly
