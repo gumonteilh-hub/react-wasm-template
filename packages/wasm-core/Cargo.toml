@@ -1,0 +1,12 @@
+[package]
+name = "wasm-core"
+version = "0.1.0"
+edition = "2024"
+authors = ["gumonteilh"]
+description = "Core business logic for WebAssembly template"
+license = "MIT"
+
+[lib]
+
+[dependencies]
+

@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "packages/wasm-core",
+    "packages/wasm-bindings"
+]
+resolver = "2"

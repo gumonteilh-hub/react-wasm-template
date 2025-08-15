@@ -1,0 +1,27 @@
+{
+  "name": "react-wasm-template",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "install": "bun install && cd packages/web-app && bun install",
+    "build": "cargo build --workspace --release && wasm-pack build packages/wasm-bindings --target web --out-dir pkg && cd packages/web-app && bun install && bun run build",
+    "dev": "bun run dev:install-wasm && concurrently \"bun run dev:watch-wasm\" \"cd packages/web-app && bun run dev\"",
+    "dev:install-wasm": "wasm-pack build packages/wasm-bindings --target web --out-dir pkg && cd packages/web-app && bun install",
+    "dev:watch-wasm": "cargo watch -w packages/wasm-core/src -w packages/wasm-bindings/src -s 'wasm-pack build packages/wasm-bindings --target web --out-dir pkg && cd packages/web-app && bun install && touch src/main.tsx'",
+    "check": "cargo check --workspace && cd packages/web-app && bunx tsc --noEmit",
+    "test": "cargo test --workspace && cd packages/web-app && bun test",
+    "format": "cargo fmt --all && cd packages/web-app && bun run format",
+    "lint": "cargo clippy --workspace && cd packages/web-app && bun run lint:fix",
+    "ci": "bun run lint && bun run format && bun run check && bun run test",
+    "preview": "cd packages/web-app && bun run preview",
+    "setup": "bun install && bun run build:wasm"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}

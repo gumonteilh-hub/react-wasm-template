@@ -1,0 +1,14 @@
+[package]
+name = "wasm-bindings"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "WebAssembly bindings for the React template"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-core = { path = "../wasm-core" }
+wasm-bindgen = "0.2.100"
